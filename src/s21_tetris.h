@@ -10,24 +10,20 @@
 #include <ncurses.h>
 #include <iostream>
 #include <vector>
+#include "s21_tetris_figur.h"
 
-const static int WIDTH = 19;      // Ширина игрового поля
-const static int HEIGHT = 15;     // Высота игрового поля
+const static int WIDTH = 19;
+const static int HEIGHT = 15;
 using namespace std;
-const char symbols[][4] = {
-    {' ', ' ', ' ', ' '},
-    {' ', '*', '*', ' '},
-    {' ', '*', '*', ' '},
-    {' ', ' ', ' ', ' '}
-};
-const int rows = sizeof(symbols)/sizeof(symbols[0]);
-const int cols = sizeof(symbols[0])/sizeof(char);
 
 class s21_tetris {
 
-char matrix[HEIGHT][WIDTH]; // Массив для хранения состояния игрового поля
-int block_y = 1;            // Начальная позиция блока по Y
-int block_x = WIDTH / 2;    // Начальная позиция блока по X
+char matrix[HEIGHT][WIDTH];
+int block_y = 1;
+int block_x = WIDTH / 2;
+char currentFigure[4][4];
+int figureType;
+int figureRotation;
 public:
     s21_tetris(){}
     ~s21_tetris(){}
@@ -37,6 +33,7 @@ void moving(int ch);
 void draw();
 bool canMoveDown();
 void dropBlock();
+void spawnFigure();
 void run();
 bool canMoveLeft();
 bool canMoveRight();

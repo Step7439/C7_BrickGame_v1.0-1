@@ -23,6 +23,8 @@ bool kbhit() {
 int main() {
     s21_tetris tetris;
     tetris.run();
+    initFigures();
+    tetris.spawnFigure();
 
     using namespace chrono_literals;
     auto start_time = chrono::steady_clock::now();
